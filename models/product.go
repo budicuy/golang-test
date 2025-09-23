@@ -21,7 +21,7 @@ type CreateProductRequest struct {
 	Name        string  `json:"name" validate:"required"`
 	Description string  `json:"description"`
 	Price       float64 `json:"price" validate:"required,min=0"`
-	Stock       int     `json:"stock" va	lidate:"min=0"`
+	Stock       int     `json:"stock" validate:"min=0"`
 }
 
 type UpdateProductRequest struct {
