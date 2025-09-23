@@ -58,7 +58,13 @@ func main() {
 		})
 	})
 
+	// Get port from environment variable (for production deployment)
+	port := os.Getenv("PORT")
+	if port == "" {
+		port = "3000"
+	}
+
 	// Start server
-	log.Println("Server starting on port 3000...")
-	log.Fatal(app.Listen(":3000"))
+	log.Printf("Server starting on port %s...", port)
+	log.Fatal(app.Listen(":" + port))
 }

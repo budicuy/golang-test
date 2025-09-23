@@ -1,0 +1,30 @@
+name: product-api
+services:
+- name: api
+  source_dir: /
+  github:
+    repo: your-username/your-repo
+    branch: main
+  run_command: go run main.go
+  environment_slug: go
+  instance_count: 1
+  instance_size_slug: basic-xxs
+  http_port: 3000
+  health_check:
+    http_path: /health
+  envs:
+  - key: DB_HOST
+    scope: RUN_TIME
+    type: SECRET
+  - key: DB_PORT
+    value: "4000"
+    scope: RUN_TIME
+  - key: DB_USERNAME
+    scope: RUN_TIME
+    type: SECRET
+  - key: DB_PASSWORD
+    scope: RUN_TIME
+    type: SECRET
+  - key: DB_DATABASE
+    value: product_db
+    scope: RUN_TIME
